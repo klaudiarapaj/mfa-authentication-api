@@ -16,7 +16,7 @@ async def cleanup_loop():
         try:
             cleanup_expired_sessions()
         except Exception as e:
-            print(f"⚠️ Cleanup error: {e}")
+            print(f"Cleanup error: {e}")
 
         await asyncio.sleep(600)  # 10 minutes
 
@@ -25,17 +25,17 @@ async def cleanup_loop():
 async def lifespan(app: FastAPI):
     # Create tables on startup
     Base.metadata.create_all(bind=engine)
-    print("📦 Database tables ensured.")
+    print("Database tables ensured.")
 
     # Start background cleanup task
     cleanup_task = asyncio.create_task(cleanup_loop())
-    print("🧭 Cleanup background task started.")
+    print("Cleanup background task started.")
 
     yield
 
     # Shutdown
     cleanup_task.cancel()
-    print("🧹 Cleanup task stopped.")
+    print("Cleanup task stopped.")
 
 
 app = FastAPI(
