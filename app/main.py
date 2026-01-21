@@ -47,7 +47,7 @@ app = FastAPI(
 # Root endpoint
 @app.get("/")
 async def root():
-    return {"message": "Welcome to this MFA Authentication API by Klaudia"}
+    return {"message": "Welcome to this MFA Authentication API by Klaudia Rapaj"}
 
 # Include routers
 app.include_router(auth.router, prefix="/auth", tags=["Auth"])
